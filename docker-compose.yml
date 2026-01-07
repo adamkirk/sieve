@@ -7,3 +7,20 @@ services:
       - "9898:8000"
     volumes:
       - .:/docs
+
+  app:
+    build:
+      context: .
+      dockerfile: Dockerfile.dev
+    environment:
+      AIR_DEBUG: ${AIR_DEBUG:-false}
+      # See: https://github.com/testcontainers/testcontainers-go/issues/2477#issuecomment-2417815745
+      TESTCONTAINERS_RYUK_DISABLED: true
+      # See .local/docker/watch.sh
+      # This is the subcommand of the binary we wanna run
+      APP_CMD: version
+    working_dir: /app
+    volumes:
+      - ".:/app"
+      # So we can use testcontainers
+      - /var/run/docker.sock:/var/run/docker.sock
